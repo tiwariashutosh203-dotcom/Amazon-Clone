@@ -1,0 +1,468 @@
+
+
+.navbar{
+
+    /* Amazon navbar ka dark background */
+    background:#131921;
+
+    /* Navbar ke saare items ko ek row me lane ke liye */
+    display: flex;
+
+    /* Items ke beech equal spacing */
+    justify-content: space-between;
+
+    /* Vertically center align */
+    align-items: center;
+}
+
+
+/* ===========================
+   LOGO SECTION
+   =========================== */
+
+.logo img{
+
+    /* Logo ki width fix ki gayi hai */
+    width: 100px;
+
+    /* Height automatically proportion maintain karegi */
+    height: auto;
+}
+
+
+/* Mouse hover karne par border show hoga */
+.logo:hover{
+
+    border:1px solid white;
+}
+
+
+
+/* ===========================
+   LOCATION SECTION
+   =========================== */
+
+.location{
+
+    /* Text color white */
+    color:white;
+
+    /* Andar spacing */
+    padding:8px;
+
+    /* Cursor hand ban jayega */
+    cursor:pointer;
+}
+
+
+/* Hover effect */
+.location:hover{
+
+    border:1px solid white;
+}
+
+
+/* Deliver to text */
+.deliver{
+
+    /* Chhota font */
+    font-size: 12px;
+
+    /* Default margin remove */
+    margin: 0;
+
+    /* Light gray color */
+    color:#cccccccc;
+}
+
+
+/* Country name */
+.country{
+
+    /* Thoda bada font */
+    font-size: 14px;
+
+    /* Bold text */
+    font-weight: bold;
+
+    margin: 0;
+}
+
+
+
+/* ===========================
+   SEARCH BAR SECTION
+   =========================== */
+
+.search{
+
+    /* Input aur button ko row me lana */
+    display: flex;
+
+    /*
+    Available space occupy karega.
+    Navbar me search bar bada dikhai dega.
+    */
+    flex:1;
+
+    /* Left-right margin */
+    margin:0 20px;
+}
+
+
+/* Search input field */
+.search input{
+
+    /* Maximum available width lega */
+    flex:1;
+
+    /* Input height */
+    height: 40px;
+
+    /* Default border remove */
+    border: none;
+
+    /* Focus outline remove */
+    outline:none;
+
+    /* Left se text thoda andar */
+    padding-left:10px;
+
+    /* Font size */
+    font-size:16px;
+}
+
+
+/* Search button */
+.search button{
+
+    /* Fixed width */
+    width: 50px;
+
+    /* Border remove */
+    border: none;
+
+    /* Hand cursor */
+    cursor: pointer;
+
+    /* Search icon ka size */
+    font-size: 20px;
+}
+
+
+
+/* ===========================
+   SIGN IN / ORDERS / CART
+   =========================== */
+
+.sign-in,
+.orders,
+.cart{
+
+    color:white;
+
+    padding:8px;
+
+    cursor:pointer;
+}
+
+
+/* First line text */
+.line1{
+
+    font-size: 12px;
+
+    margin: 0;
+}
+
+
+/* Second line text */
+.line2{
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    margin: 0;
+}
+
+
+
+/* ===========================
+   HOVER EFFECTS
+   =========================== */
+
+
+/* Cart hover */
+.cart:hover{
+
+    border:1px solid white;
+}
+
+
+/* Sign-in hover */
+.sign-in:hover{
+
+    border:1px solid white;
+}
+
+
+/* Orders hover */
+.orders:hover{
+
+    border:1px solid white;
+}
+
+
+
+/* ===========================
+   SUB NAVBAR
+   =========================== */
+
+.sub-navbar{
+
+    /* Amazon sub-navbar color */
+    background-color: #232f3e;
+
+    /* Text white */
+    color: white;
+
+    /* Items ek row me */
+    display: flex;
+
+    /* Vertical alignment */
+    align-items: center;
+
+    /* Har item ke beech gap */
+    gap: 20px;
+
+    /* Inner spacing */
+    padding: 10px 20px;
+
+    /* Font size */
+    font-size: 14px;
+}
+
+
+
+/* ===========================
+   HERO SECTION
+   =========================== */
+
+.hero-section{
+
+    /* Total section height */
+    height: 450px;
+}
+
+
+/* Hero image */
+.hero-section img{
+
+    /* Full width */
+    width: 100%;
+
+    /* Fixed height */
+    height: 350px;
+
+    /*
+    Image stretch na ho,
+    crop hoke properly fit ho.
+    */
+    object-fit: cover;
+
+    /* Extra inline spacing remove */
+    display: block;
+}
+
+
+
+/* ===========================
+   PRODUCT SECTION
+   =========================== */
+
+.productSection{
+
+    /* CSS Grid use ki gayi hai */
+    display: grid;
+
+    /*
+    4 equal columns banengi.
+    1fr = 1 fraction of available space
+    */
+    grid-template-columns: repeat(4,1fr);
+
+    /* Boxes ke beech spacing */
+    gap: 20px;
+
+    /* Outer spacing */
+    padding: 20px;
+
+    /* Amazon light gray background */
+    background-color: #e3e6e6;
+
+    /*
+    Hero image ke upar products lane ke liye
+    positioning enable ki gayi hai
+    */
+    position: relative;
+
+    /*
+    Product section ko hero image ke andar
+    overlap karane ke liye negative margin
+    */
+    margin-top: -150px;
+}
+
+
+
+/* ===========================
+   PRODUCT BOX HEADING
+   =========================== */
+
+.product-box h2{
+
+    /* Top margin remove */
+    margin-top: 0;
+
+    /* Heading size */
+    font-size: 21px;
+}
+
+
+
+/* ===========================
+   PRODUCT IMAGES
+   =========================== */
+
+.product-box img{
+
+    /* Full width */
+    width: 100%;
+
+    /* Fixed height */
+    height: 250px;
+
+    /*
+    Image proportion maintain karega
+    aur crop ho jayega agar zarurat hui.
+    */
+    object-fit: cover;
+}
+
+
+
+/* ===========================
+   SEE MORE LINK
+   =========================== */
+
+.product-box a{
+
+    /* Underline remove */
+    text-decoration: none;
+
+    /* Amazon blue color */
+    color: #007185;
+}
+.productSection
+{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+    padding: 20px;
+    background-color: #e3e6e6;
+    position: relative;
+    margin-top: -150px;
+    
+}
+.product-box{
+    background-color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-radius: 10px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+.product-box:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+
+}
+
+
+
+.product-box img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    margin-bottom:10px;
+
+}
+
+.product-box h3{
+    font-size: 18px;
+    margin: 10px 0;
+}
+.price{
+    font-size: 20px;
+    font-weight: bold;
+    color:#B12704;
+    margin-bottom: 10px;
+}
+
+.Add-to-cart{
+    background-color: #FFD814;
+    border:none;
+    padding: 10px 20px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight: bold;
+}
+.Add-to-cart:hover{
+    background-color: #F7CA00;
+     box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+
+}
+/*===== responsive for device====*/
+/*====tablet===*/
+@media(max-width:992px) {
+    .productSection{
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    
+}
+
+/* Mobile*/
+ @media (width:600px) {
+    .productSection{
+        grid-template-columns: 1fr;
+        margin-top: -50px;
+    }
+    
+ }
+
+ .footer{
+    background-color: #131921;
+    color:white;
+    text-align: center;
+    padding: 20px;
+    margin-top:20px ;
+ }
+
+ .quantity-box{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap:10px;
+    margin: 10px 0;
+
+ }
+ .quantity-box button{
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+ }
