@@ -1,3 +1,6 @@
+
+import { cart } from './cart.js';
+
 const products = [
 {
   id:'boat-headphone',
@@ -210,7 +213,7 @@ products.forEach((product) => {
   
 });
 //store product selected by user in cart
-const cart = [];
+
 
 document.querySelector('.js-product-grid')
 .innerHTML = productsHTML;
