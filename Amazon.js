@@ -1,5 +1,5 @@
 
-import { cart } from './cart.js';
+import { cart,addToCart } from './cart.js';
 
 const products = [
 {
@@ -218,6 +218,17 @@ products.forEach((product) => {
 document.querySelector('.js-product-grid')
 .innerHTML = productsHTML;
 
+
+function updateCartQuantity(){
+  let cartQuantity=0;
+
+
+ cart.forEach((item)=>{
+    cartQuantity+=item.quantity;
+ });
+document.getElementById('cart-count').innerHTML=cartQuantity;
+
+}
 document.querySelectorAll('.js-add-to-cart')
 .forEach((button) => {
 
@@ -226,34 +237,22 @@ document.querySelectorAll('.js-add-to-cart')
     const productId =
       button.dataset.productId;
 
-      //if product in cart so increase by 1 
-      let machingItem;
-      cart.forEach((item)=>{
-        if(productId===item.productId){
-            machingItem=item;
-        }
-      });
-      //agr he phle se
-      if(machingItem){
-        machingItem.quantity+=1;
-      }else{ 
-    cart.push({
-      productId: productId,
-      quantity: 1
-    });
- }
+        addToCart(productId);
+         updateCartQuantity();
+
+
+
+
+
+
 
  //ab ham sabhi product 
  // jo slect kiye he 
  // unki quantityt ko add kr denge
- let cartQuantity=0;
- cart.forEach((item)=>{
-    cartQuantity+=item.quantity;
- });
 
- console.log("cartQuantity:"+cartQuantity);
+// console.log("cartQuantity:"+cartQuantity);
 //to displY cartQuantity on page use DOM
-document.getElementById('cart-count').innerHTML=cartQuantity;
+
 
 //console.log(cart);
 
