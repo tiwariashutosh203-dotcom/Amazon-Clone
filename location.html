@@ -58,6 +58,21 @@
 
     }
 
+    .map-wrapper{
+        margin-top: 15px;
+        width: 100%;
+        height: 250px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .map-status{
+        margin-top: 12px;
+        color: #333;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
     .back-btn{
         display: block;
         text-align: center;
@@ -88,44 +103,189 @@
         <label for="State">State</label>
         <select id="State">
             <option value="">Select State</option>
-            <option value="Andhra-Pradesh">Andhra-Pradesh</option>
-            <option value="Arunachal-Pradesh">Arunachal-Pradesh</option>
-            <option value="Andhra-Pradesh">Andhra-Pradesh</option>
-            <option value="Assam">Assam</option>
-            <option value="Bihar">Bihar</option>
-            <option value="Chattisgarh">Chattisgarh</option>
-            <option value="Goa">Goa</option>
-            <option value="Gujarat">Gujarat</option>
-            <option value="Haryana">haryana</option>
-            <option value="Himachal Pradesh">Himachal Pradesh</option>
-            <option value="Jharkhand">Jharkhand</option>
-            <option value="Karnatak">Karnatak</option>
-            <option value="Kerala">Kerala</option>
-            <option value="Madhya Pradesh">Madhya Pradesh</option>
-            <option value="Maharastra">Maharastra</option>
-            <option value="Manipur">Manipur</option>
-            <option value="Meghalaya">Meghalaya</option>
-            <option value="Mizoram">Mizoram</option>
-            <option value="Nagaland">Nagaland</option>
-            <option value="Odisha">Odisha</option>
-            <option value="Punjab">Punjab</option>
-            <option value="Rajasthan">Rajasthan</option>
-            <option value="Sikkim">Sikkim</option>
-            <option value="Tamil-Nadu">Tamil-Nadu</option>
-            <option value="Telangana">Telangana</option>
-            <option value="tripura">Tripura</option>
-            <option value="Uttar Pradesh">Uttar Pradesh</option>
-            <option value="Uttrakhand">Uttrakhand</option>
-            <option value="West Bengal">West Bengal</option>
         </select>
+
+        <label>Google Maps</label>
+        <div class="map-wrapper">
+            <iframe
+                id="map-iframe"
+                src="https://maps.google.com/maps?q=23.179355,68.176645&z=5&output=embed"
+                width="100%"
+                height="250"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        <p id="location-status" class="map-status">Detecting your location…</p>
+
         <!--Save Button-->
-        <button type="button" >Save Location</button>
+        <button type="button" id="save-location-btn">Save Location</button>
         <!--Back to  home-->
         <a href="Amazon.html" class="back-btn">
             Back to Home
         </a>
 
     </div>
-    
+    <script>
+        const statusEl = document.getElementById('location-status');
+        const countrySelect = document.getElementById('country');
+        const stateSelect = document.getElementById('State');
+        const mapIframe = document.getElementById('map-iframe');
+        const saveButton = document.getElementById('save-location-btn');
+        const STORAGE_KEY = 'savedLocation';
+        let detectedLocation = null;
+
+        function setMap(lat, lng) {
+            mapIframe.src = `https://maps.google.com/maps?q=${lat},${lng}&z=13&output=embed`;
+        }
+
+        function updateStatus(message) {
+            if (statusEl) statusEl.textContent = message;
+        }
+
+        function getSavedLocation() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function saveLocation(location) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(location));
+            updateStatus('Location saved successfully.');
+        }
+
+        function applySavedLocation(saved) {
+            if (!saved) return;
+            if (saved.country) countrySelect.value = saved.country;
+            if (saved.state) stateSelect.value = saved.state;
+            if (saved.latitude && saved.longitude) {
+                setMap(saved.latitude, saved.longitude);
+                updateStatus(`Loaded saved location: ${saved.latitude.toFixed(4)}, ${saved.longitude.toFixed(4)}.`);
+            } else if (saved.map) {
+                mapIframe.src = saved.map;
+                updateStatus('Loaded saved location map.');
+            }
+        }
+
+        const countryStates = {
+            India: [
+                'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa',
+                'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala',
+                'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland',
+                'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura',
+                'Uttar Pradesh', 'Uttarakhand', 'West Bengal'
+            ],
+            USA: [
+                'California', 'Texas', 'Florida', 'New York', 'Illinois', 'Pennsylvania',
+                'Ohio', 'Georgia', 'North Carolina', 'Michigan'
+            ],
+            China: [
+                'Beijing', 'Shanghai', 'Guangdong', 'Sichuan', 'Jiangsu', 'Zhejiang',
+                'Hunan', 'Hebei', 'Shandong', 'Shaanxi'
+            ],
+            Japan: [
+                'Tokyo', 'Osaka', 'Kanagawa', 'Aichi', 'Hokkaido', 'Fukuoka', 'Kyoto', 'Hyogo'
+            ],
+            UK: [
+                'England', 'Scotland', 'Wales', 'Northern Ireland'
+            ],
+            Germany: [
+                'Bavaria', 'Berlin', 'Hamburg', 'Hesse', 'Saxony', 'Baden-Württemberg',
+                'North Rhine-Westphalia'
+            ],
+            Nepal: [
+                'Bagmati', 'Gandaki', 'Lumbini', 'Karnali', 'Sudurpashchim', 'Madhesh', 'Province No. 1'
+            ]
+        };
+
+        function populateStateOptions(country) {
+            const states = countryStates[country] || [];
+            stateSelect.innerHTML = '<option value="">Select State</option>' +
+                states.map((state) => `<option value="${state}">${state}</option>`).join('');
+        }
+
+        countrySelect.addEventListener('change', () => {
+            populateStateOptions(countrySelect.value);
+        });
+
+        function getCurrentLocationData() {
+            return {
+                latitude: detectedLocation?.latitude,
+                longitude: detectedLocation?.longitude,
+                country: countrySelect.value || detectedLocation?.country || '',
+                state: stateSelect.value || detectedLocation?.state || '',
+                map: mapIframe.src,
+            };
+        }
+
+        function handleSuccess(position) {
+            const { latitude, longitude } = position.coords;
+            detectedLocation = {
+                latitude,
+                longitude,
+                country: countrySelect.value || '',
+                state: stateSelect.value || '',
+            };
+            updateStatus(`Location detected: ${latitude.toFixed(4)}, ${longitude.toFixed(4)}. Saved automatically.`);
+            setMap(latitude, longitude);
+
+            if (latitude >= 6 && latitude <= 38 && longitude >= 68 && longitude <= 98) {
+                countrySelect.value = 'India';
+                detectedLocation.country = 'India';
+            }
+
+            saveLocation(getCurrentLocationData());
+        }
+
+        function handleError(error) {
+            switch (error.code) {
+                case error.PERMISSION_DENIED:
+                    updateStatus('Location permission denied. Please allow location access or choose your location manually.');
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    updateStatus('Location information is unavailable. Please try again.');
+                    break;
+                case error.TIMEOUT:
+                    updateStatus('Location request timed out. Please try again.');
+                    break;
+                default:
+                    updateStatus('Unable to detect your location. Please choose your location manually.');
+            }
+        }
+
+        function initialize() {
+            const existingLocation = getSavedLocation();
+            applySavedLocation(existingLocation);
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(handleSuccess, handleError, {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 60000,
+                });
+            } else {
+                updateStatus('Geolocation is not supported by your browser. Please choose your location manually.');
+            }
+        }
+
+        saveButton?.addEventListener('click', () => {
+            const currentLocation = getCurrentLocationData();
+            if (!currentLocation.country && !currentLocation.state && !currentLocation.latitude) {
+                updateStatus('Please choose a location or allow detection before saving.');
+                return;
+            }
+            saveLocation(currentLocation);
+            updateStatus('Your location is saved. Now move to order your product.');
+            setTimeout(() => {
+                window.location.href = 'cart.html';
+            }, 1500);
+        });
+
+        initialize();
+    </script>
 </body>
 </html>

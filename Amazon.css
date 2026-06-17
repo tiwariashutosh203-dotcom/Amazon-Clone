@@ -173,6 +173,36 @@ body{
     cursor:pointer;
 }
 
+/* User Account Section (logged in) */
+.user-account {
+    color: white;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-account .line1 {
+    font-size: 12px;
+    margin: 0;
+}
+
+.logout-btn {
+    background-color: #FF9900;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background-color: #E68A00;
+}
+
 
 /* First line text */
 .line1{
@@ -239,6 +269,10 @@ body{
     /* Text white */
     color: white;
 
+    /* Make links white too */
+    /* Link color will inherit from the parent unless overridden */
+    --subnav-link-color: white;
+
     /* Items ek row me */
     display: flex;
 
@@ -253,6 +287,15 @@ body{
 
     /* Font size */
     font-size: 14px;
+}
+
+.sub-navbar a {
+    color: white;
+    text-decoration: none;
+}
+
+.sub-navbar a.active {
+    font-weight: 700;
 }
 
 

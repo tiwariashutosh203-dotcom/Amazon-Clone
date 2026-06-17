@@ -15,7 +15,7 @@
     <!-- External CSS file ko link kar rahe hain -->
     <link rel="stylesheet" href="Amazon.css">
 </head>
-
+ 
 <body>
 
     <!-- ===================== NAVBAR START ===================== -->
@@ -39,18 +39,18 @@
         </a>
 
         <!-- Search Bar Section -->
-        <div   class="search">
+        <div class="search">
 
             <!-- User input field -->
-            <input type="text" placeholder="Search Amazon">
+            <input id="search-input" type="text" placeholder="Search Amazon">
 
             <!-- Search button -->
-            <button>🔍</button>
+            <button id="search-button">🔍</button>
 
         </div>
 
         <!-- Sign In Section -->
-        <a href="login.html" class="sign-in"> 
+        <a href="login.html" class="sign-in" id="sign-in-link"> 
            
             <!-- First line -->
             <p class="line1">Hello, Sign in</p>
@@ -59,6 +59,12 @@
             <p class="line2">Account & Lists</p>
 
         </a>
+
+        <!-- User Account Section (shown when logged in) -->
+        <div class="user-account" id="user-account" style="display: none;">
+            <p class="line1">Hello, <span id="user-name">User</span></p>
+            <button class="logout-btn" id="logout-btn">Logout</button>
+        </div>
 
         <!-- Orders Section -->
         <a href="returnAndOrder.html" class="orders">
@@ -87,19 +93,19 @@
     <div class="sub-navbar">
 
         <!-- Menu option -->
-        <a href="all.html" >☰ All</a>
+        <a href="#" data-filter="all" class="subnav-link active">☰ All</a>
 
         <!-- Today's deals -->
-        <a href="todaysDeal.html">Today's Deals</a>
+        <a href="#" data-filter="deals" class="subnav-link">Today's Deals</a>
 
         <!-- Registry -->
-        <a href="registry.html">Registry</a>
+        <a href="#" data-filter="registry" class="subnav-link">Registry</a>
 
         <!-- Gift cards -->
-        <a href="giftCard.html">Gift Cards</a>
+        <a href="#" data-filter="giftcards" class="subnav-link">Gift Cards</a>
 
         <!-- Sell option -->
-        <a href="sell.html">Sell</a>
+        <a href="#" data-filter="sell" class="subnav-link">Sell</a>
 
     </div>
     <!-- ===================== SUB NAVBAR END ===================== -->

@@ -85,6 +85,82 @@ body{
     text-align: right;
 }
 
+.cart-summary a {
+    text-decoration: none;
+}
+
+
+/* Cart Items Display */
+.cart-item {
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid #ddd;
+    padding: 20px 0;
+    align-items: flex-start;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-image {
+    flex-shrink: 0;
+}
+
+.cart-item-image img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.cart-item-details {
+    flex-grow: 1;
+}
+
+.cart-item-details h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.cart-item-price {
+    font-size: 18px;
+    color: #B12704;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.cart-item-quantity {
+    margin: 10px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.cart-item-total {
+    margin: 10px 0 0 0;
+    font-size: 16px;
+    color: #111;
+    font-weight: bold;
+}
+
+/* Remove Button */
+.remove-btn {
+    margin-top: 15px;
+    background-color: #FF5C5C;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.remove-btn:hover {
+    background-color: #E53030;
+}
 
 /* Checkout Button */
 .checkout-btn{
@@ -100,11 +176,17 @@ body{
     cursor: pointer;
 
     font-weight: bold;
+
+    font-size: 16px;
+
+    transition: 0.2s;
 }
 
 .checkout-btn:hover{
 
     background-color: #F7CA00;
+
+    transform: scale(1.05);
 }
 </style>
 <body>
@@ -118,29 +200,31 @@ body{
     <div class="cart-container">
         <h1>Shopping Cart</h1>
         <!--Js yha product add krega-->
-        <div class="cart-item">
+        <div class="js-cart-items">
             <p class="empty-cart">
                 your amazon cart is empty.
             </p>
         </div>
         <!--Cart Summary-->
         <div class="cart-summary">
-            <h2>
+            <h2 class="js-subtotal">
                 subtotal(0 items): ₹0
             </h2>
 
-              <button class="checkout-btn">
-
-                Proceed to Checkout
-
-            </button>
+              <a href="checkout.html">
+                <button class="checkout-btn">
+                  Proceed to Checkout
+                </button>
+              </a>
         </div>
 
     </div>
-    <script src="cart.js">
+    <script type="module" src="cart.js"></script>
+    <script type="module" src="cart-page.js"></script>
 
 
-    </script>
+
+    
 
 
     

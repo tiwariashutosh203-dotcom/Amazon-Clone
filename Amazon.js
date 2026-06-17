@@ -1,261 +1,157 @@
+﻿import { cart, addToCart } from './cart.js';
+import { products } from './products.js';
+import { getCurrentUser, logoutUser, isUserLoggedIn } from './users.js';
 
-import { cart,addToCart } from './cart.js';
+const productGrid = document.querySelector('.js-product-grid');
+const searchInput = document.getElementById('search-input');
+const searchButton = document.getElementById('search-button');
+const subnavLinks = document.querySelectorAll('.subnav-link');
 
-const products = [
-{
-  id:'boat-headphone',
-  image:'images/boatHeadphone.jpg',
-  name:'Boat Headphones',
-  price:999,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-},
+let currentFilter = 'all';
+let currentSearch = '';
 
-{
-  id:'electric-bike',
-  image:'images/Bike.jpg',
-  name:'Electric-Bike',
-  price:1330000,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-},
+function renderProducts(productList) {
+  if (!productGrid) return;
 
-{
-  id:'chips-lays',
-  image:'images/chips.jpg',
-  name:'Chips-Lase',
-  price:50,
-  rating:{
-    stars:4.5,
-    count:12500
+  if (productList.length === 0) {
+    productGrid.innerHTML = '<div class="no-results">Item not found.</div>';
+    return;
   }
-},
 
-{
-  id:'coca-cola',
-  image:'images/coldrink.jpg',
-  name:'COca-Cola',
-  price:50,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-},
+  productGrid.innerHTML = productList
+    .map((product) => `
+      <div class="product-box">
+        <img src="${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p class="price">₹${product.price}</p>
+        <p>⭐⭐⭐⭐☆ ${product.rating.stars} (${product.rating.count})</p>
+        <button class="Add-to-cart js-add-to-cart" data-product-id="${product.id}">Add to Cart</button>
+      </div>
+    `)
+    .join('');
 
-{
-  id:'earbuds',
-  image:'images/earBuds.jpg',
-  name:'earBuds',
-  price:990,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-},
-
-{
-  id:'iphone-16-pro-max',
-  image:'images/iphone16pro-max.jpg',
-  name:'phone-16-ProMax',
-  price:154000,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-},
-
-{
-  id:'keyboard',
-  image:'images/keyboard.jpg',
-  name:'Keyboard',
-  price:500,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-},
-
-{
-  id:'macbook',
-  image:'images/mackbook.jpg',
-  name:'MackBOOK',
-  price:110000,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-},
-
-{
-  id:'moto-g96',
-  image:'images/motog96.jpg',
-  name:'Moto-G96',
-  price:21000,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-},
-
-{
-  id:'noise-watch',
-  image:'images/NoiseSmartWatch.webp',
-  name:'Noise-watch',
-  price:5000,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-},
-
-{
-  id:'trimax',
-  image:'images/pen.jpg',
-  name:'Trimax',
-  price:100,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-},
-
-{
-  id:'samsung-s26',
-  image:'images/samsungMobile.jpg',
-  name:'Samsung-S26',
-  price:150000,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-},
-
-{
-  id:'sony-tv',
-  image:'images/tV.jpg',
-  name:'Sony-New-Tv',
-  price:40000,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-},
-
-{
-  id:'wallet',
-  image:'images/wallet.jpg',
-  name:'PureLeather-Wallet',
-  price:150,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-},
-
-{
-  id:'drone',
-  image:'images/droneImg.jpg',
-  name:'Drone-By-satvikGroup',
-  price:2000,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-},
-{
-     id:'drone',
-  image:'images/droneImg.jpg',
-  name:'Drone-By-satvikGroup',
-  price:2000,
-  rating:{
-    stars:4.5,
-    count:12500
-  }
-   
+  attachAddToCartHandlers();
 }
 
-];
-
-//store html
-let productsHTML = '';
-//create html
-products.forEach((product) => {
-
-  productsHTML += ` 
-  
-  <div class="product-box">
-
-    <img src="${product.image}" alt="${product.name}">
-
-    <h3>${product.name}</h3>
-
-    <p class="price">
-      ₹${product.price}
-    </p>
-
-    <p>
-      ⭐⭐⭐⭐☆ ${product.rating.stars}
-      (${product.rating.count})
-    </p>
-
-    <button
-      class="Add-to-cart js-add-to-cart"
-      data-product-id="${product.id}">   
-      Add to Cart
-    </button>
-
-  </div>
-`;
-  
-});
-//store product selected by user in cart
-
-
-document.querySelector('.js-product-grid')
-.innerHTML = productsHTML;
-
-
-function updateCartQuantity(){
-  let cartQuantity=0;
-
-
- cart.forEach((item)=>{
-    cartQuantity+=item.quantity;
- });
-document.getElementById('cart-count').innerHTML=cartQuantity;
-
+function attachAddToCartHandlers() {
+  document.querySelectorAll('.js-add-to-cart').forEach((button) => {
+    button.addEventListener('click', () => {
+      const productId = button.dataset.productId;
+      addToCart(productId);
+      updateCartQuantity();
+    });
+  });
 }
-document.querySelectorAll('.js-add-to-cart')
-.forEach((button) => {
 
-  button.addEventListener('click', () => {
-//jaise hi product select thir name also
-    const productId =
-      button.dataset.productId;
+function getFilterPredicate(filterKey) {
+  switch (filterKey) {
+    case 'deals':
+      return (product) => product.price <= 1000;
+    case 'registry':
+      return (product) => ['groceries', 'stationery', 'fashion'].includes(product.category);
+    case 'giftcards':
+      return (product) => ['fashion', 'stationery'].includes(product.category);
+    case 'sell':
+      return (product) => product.category === 'electronics';
+    default:
+      return () => true;
+  }
+}
 
-        addToCart(productId);
-         updateCartQuantity();
+function filterProducts() {
+  const searchTerm = currentSearch.trim().toLowerCase();
+  const predicate = getFilterPredicate(currentFilter);
 
+  return products.filter((product) => {
+    const matchesFilter = predicate(product);
+    const matchesSearch =
+      searchTerm === '' ||
+      product.name.toLowerCase().includes(searchTerm) ||
+      (product.category && product.category.toLowerCase().includes(searchTerm));
 
+    return matchesFilter && matchesSearch;
+  });
+}
 
+function updateActiveSubnav() {
+  subnavLinks.forEach((link) => {
+    link.classList.toggle('active', link.dataset.filter === currentFilter);
+  });
+}
 
+function applySearchAndFilter() {
+  currentSearch = searchInput?.value || currentSearch;
+  renderProducts(filterProducts());
+  updateActiveSubnav();
+}
 
-
-
- //ab ham sabhi product 
- // jo slect kiye he 
- // unki quantityt ko add kr denge
-
-// console.log("cartQuantity:"+cartQuantity);
-//to displY cartQuantity on page use DOM
-
-
-//console.log(cart);
-
+function updateCartQuantity() {
+  let cartQuantity = 0;
+  cart.forEach((item) => {
+    cartQuantity += item.quantity;
   });
 
+  const cartCountEl = document.getElementById('cart-count');
+  if (cartCountEl) {
+    cartCountEl.textContent = cartQuantity;
+  }
+}
+
+function updateUserNavbar() {
+  const signInLink = document.getElementById('sign-in-link');
+  const userAccountDiv = document.getElementById('user-account');
+  const currentUser = getCurrentUser();
+
+  if (currentUser && isUserLoggedIn()) {
+    if (signInLink) signInLink.style.display = 'none';
+    if (userAccountDiv) {
+      userAccountDiv.style.display = 'flex';
+      document.getElementById('user-name').textContent = currentUser.fullName.split(' ')[0];
+    }
+  } else {
+    if (signInLink) signInLink.style.display = 'block';
+    if (userAccountDiv) userAccountDiv.style.display = 'none';
+  }
+}
+
+function init() {
+  updateCartQuantity();
+  updateUserNavbar();
+  applySearchAndFilter();
+
+  searchButton?.addEventListener('click', (event) => {
+    event.preventDefault();
+    currentSearch = searchInput?.value || '';
+    applySearchAndFilter();
+  });
+
+  searchInput?.addEventListener('keyup', (event) => {
+    if (event.key === 'Enter') {
+      currentSearch = searchInput.value;
+      applySearchAndFilter();
+    }
+  });
+
+  subnavLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const filter = link.dataset.filter;
+      if (filter) {
+        currentFilter = filter;
+        applySearchAndFilter();
+      }
+    });
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+
+const logoutBtn = document.getElementById('logout-btn');
+logoutBtn?.addEventListener('click', () => {
+  logoutUser();
+  window.location.href = 'Amazon.html';
 });
