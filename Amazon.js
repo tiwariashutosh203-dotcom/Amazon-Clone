@@ -153,5 +153,5 @@ if (document.readyState === 'loading') {
 const logoutBtn = document.getElementById('logout-btn');
 logoutBtn?.addEventListener('click', () => {
   logoutUser();
-  window.location.href = 'Amazon.html';
+  window.location.href = 'index.html';
 });

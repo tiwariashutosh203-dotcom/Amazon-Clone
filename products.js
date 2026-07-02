@@ -1,7 +1,7 @@
 ﻿export const products = [
   {
     id: 'boat-headphone',
-    image: 'images/boatHeadphone.jpg',
+    image: 'Images/boatHeadphone.jpg',
     name: 'Boat Headphones',
     category: 'electronics',
     price: 999,
@@ -12,7 +12,7 @@
   },
   {
     id: 'electric-bike',
-    image: 'images/Bike.jpg',
+    image: 'Images/Bike.jpg',
     name: 'Electric Bike',
     category: 'electronics',
     price: 1330000,
@@ -23,7 +23,7 @@
   },
   {
     id: 'chips-lays',
-    image: 'images/chips.jpg',
+    image: 'Images/chips.jpg',
     name: 'Chips Lays',
     category: 'groceries',
     price: 50,
@@ -34,7 +34,7 @@
   },
   {
     id: 'coca-cola',
-    image: 'images/coldrink.jpg',
+    image: 'Images/coldrink.jpg',
     name: 'Coca-Cola',
     category: 'groceries',
     price: 50,
@@ -45,7 +45,7 @@
   },
   {
     id: 'earbuds',
-    image: 'images/earBuds.jpg',
+    image: 'Images/earBuds.jpg',
     name: 'EarBuds',
     category: 'electronics',
     price: 990,
@@ -56,7 +56,7 @@
   },
   {
     id: 'iphone-16-pro-max',
-    image: 'images/iphone16pro-max.jpg',
+    image: 'Images/iphone16pro-max.jpg',
     name: 'iPhone 16 ProMax',
     category: 'electronics',
     price: 154000,
@@ -67,7 +67,7 @@
   },
   {
     id: 'keyboard',
-    image: 'images/keyboard.jpg',
+    image: 'Images/keyboard.jpg',
     name: 'Keyboard',
     category: 'stationery',
     price: 500,
@@ -78,7 +78,7 @@
   },
   {
     id: 'macbook',
-    image: 'images/mackbook.jpg',
+    image: 'Images/mackbook.jpg',
     name: 'MacBook',
     category: 'electronics',
     price: 110000,
@@ -89,7 +89,7 @@
   },
   {
     id: 'moto-g96',
-    image: 'images/motog96.jpg',
+    image: 'Images/motog96.jpg',
     name: 'Moto G96',
     category: 'electronics',
     price: 21000,
@@ -100,7 +100,7 @@
   },
   {
     id: 'noise-watch',
-    image: 'images/NoiseSmartWatch.webp',
+    image: 'Images/NoiseSmartWatch.webp',
     name: 'Noise Watch',
     category: 'electronics',
     price: 5000,
@@ -111,7 +111,7 @@
   },
   {
     id: 'trimax',
-    image: 'images/pen.jpg',
+    image: 'Images/pen.jpg',
     name: 'Trimax Pen',
     category: 'stationery',
     price: 100,
@@ -122,7 +122,7 @@
   },
   {
     id: 'samsung-s26',
-    image: 'images/samsungMobile.jpg',
+    image: 'Images/samsungMobile.jpg',
     name: 'Samsung S26',
     category: 'electronics',
     price: 150000,
@@ -133,7 +133,7 @@
   },
   {
     id: 'sony-tv',
-    image: 'images/tV.jpg',
+    image: 'Images/tV.jpg',
     name: 'Sony TV',
     category: 'electronics',
     price: 40000,
@@ -144,7 +144,7 @@
   },
   {
     id: 'wallet',
-    image: 'images/wallet.jpg',
+    image: 'Images/wallet.jpg',
     name: 'Pure Leather Wallet',
     category: 'fashion',
     price: 150,
@@ -155,7 +155,7 @@
   },
   {
     id: 'drone',
-    image: 'images/droneImg.jpg',
+    image: 'Images/droneImg.jpg',
     name: 'Drone by Satvik Group',
     category: 'electronics',
     price: 2000,
